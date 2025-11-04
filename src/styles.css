@@ -1,0 +1,248 @@
+:root {
+  --bg: #f5f7fb;
+  --card: rgba(255, 255, 255, 0.95);
+  --text: #111827;
+  --accent: #4f46e5;
+  --muted: rgba(0, 0, 0, 0.12);
+  --pill-bg: rgba(255, 255, 255, 0.7);
+}
+
+/* Theme overrides (keeps compatibility with ThemeContext) */
+body[data-theme="dark"] {
+  --bg: #0b1220;
+  --card: rgba(20, 25, 30, 0.85);
+  --text: #e6eef8;
+  --accent: #7c3aed;
+}
+body[data-theme="blue"] {
+  --bg: #e6f0ff;
+  --card: rgba(255, 255, 255, 0.9);
+  --text: #0b2447;
+  --accent: #1e40af;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg) center/cover no-repeat;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* subtle overlay to dim the background image and give contrast */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(0, 0, 0, 0.08)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* App shell */
+.app {
+  position: relative;
+  z-index: 1; /* above background overlay */
+  min-height: 100%;
+}
+
+/* Header */
+.app header {
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: transparent;
+}
+.app header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+/* Main content layout */
+.board-view {
+  padding: 18px 28px 48px 28px;
+  min-height: calc(100vh - 72px);
+}
+
+/* Columns container */
+.columns-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Column wrapper keeps consistent width */
+.column-wrapper {
+  min-width: 320px;
+  max-width: 360px;
+  flex: 0 0 320px;
+}
+
+/* The frosted glass column */
+.column {
+  position: relative;
+  min-height: 70vh;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.2)
+  );
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* Column header (title + count) */
+.column h3 {
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.column-pill {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(2, 6, 23, 0.08);
+  font-size: 14px;
+}
+
+/* A small count badge */
+.column-count {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+}
+
+/* Task list area grows to push add area to bottom */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+/* Task cards */
+.task-card {
+  background: #fff;
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(8, 15, 30, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  user-select: none;
+  cursor: grab;
+}
+.task-card p {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Column actions (new task entry) is pinned near bottom */
+.column-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.column-actions input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+}
+.column-actions button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--pill-bg);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(2, 6, 23, 0.06);
+}
+
+/* Add-column box */
+.add-column {
+  min-width: 260px;
+  padding: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.add-column input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px dashed rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.85);
+}
+.add-column button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(180deg, var(--pill-bg), rgba(0, 0, 0, 0.03));
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Modal improvements */
+.modal-overlay {
+  backdrop-filter: blur(6px);
+}
+.modal {
+  max-width: 520px;
+  width: 95%;
+  border-radius: 12px;
+}
+
+/* Smaller screens */
+@media (max-width: 920px) {
+  .column-wrapper {
+    min-width: 280px;
+    flex: 0 0 280px;
+  }
+  .columns-container {
+    gap: 14px;
+    padding: 18px 0;
+  }
+}
